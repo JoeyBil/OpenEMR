@@ -6,13 +6,10 @@
 #
 # Matrix strategy:
 # - Pull requests: Only PHP 8.2 configurations (oldest supported) for faster feedback
-# - Pull requests with "Test-Mode: full" trailer: All configurations (like nightly)
+# - Pull requests with "test-full" label: All configurations
 # - Push to master/rel-*: All configurations
 #
-# To run all configurations on a PR (useful for debugging flaky tests that only
-# appear in specific configurations), add this trailer to any commit message:
-#
-#   Test-Mode: full
+# To run all configurations on a PR, add the "test-full" label.
 #
 # Coverage is collected for one configuration (apache_82_118 on PRs, apache_84_114 on push).
 # Full coverage across ALL configurations runs in the scheduled nightly workflow.
@@ -28,6 +25,7 @@ on:
     branches:
     - master
     - rel-*
+    types: [opened, synchronize, labeled]
 
 permissions:
   contents: read
@@ -37,92 +35,70 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  collect:
-    runs-on: ubuntu-24.04
-    steps:
-    - name: Checkout Code
-      uses: actions/checkout@v6
-      with:
-        # For PRs, checkout the PR head ref to access commit trailers
-        ref: ${{ github.event.pull_request.head.sha || github.sha }}
-        # Fetch enough history to find the merge base with the target branch
-        fetch-depth: 0
-
-    - name: Check for full test mode
-      id: test-mode
-      if: github.event_name == 'pull_request'
-      env:
-        BASE_REF: ${{ github.event.pull_request.base.ref }}
-      run: |
-        # Find merge base with the target branch and check commits for trailer
-        # The checkout with fetch-depth=0 already has full history
-        merge_base=$(git merge-base "origin/${BASE_REF}" HEAD) || {
-          echo "::warning::Could not find merge base, skipping trailer check"
-          echo 'full=false' >> "$GITHUB_OUTPUT"
-          exit 0
-        }
-        echo "::debug::Checking commits ${merge_base}..HEAD for Test-Mode trailer"
-        if git log --format='%(trailers:key=Test-Mode,valueonly)' "${merge_base}..HEAD" | grep -qi '^full$'; then
-          echo 'full=true' >> "$GITHUB_OUTPUT"
-          echo "::notice::Full test mode enabled via commit trailer"
-        else
-          echo 'full=false' >> "$GITHUB_OUTPUT"
-        fi
-
-    - name: Collect Docker Dirs
-      id: docker-dirs
-      env:
-        IS_PULL_REQUEST: ${{ github.event_name == 'pull_request' }}
-        FULL_TEST_MODE: ${{ steps.test-mode.outputs.full }}
-      ##
-      # Collect the docker directory names from ci subdirectories
-      # and compute display names for each configuration.
-      # For PRs (without full mode): only PHP 8.2 configs (oldest supported).
-      # For PRs with full mode or pushes to master/rel-*: all configs.
-      run: |
-        shopt -s nullglob
-        shopt -s extglob
-        # Remove compose-shared-* from the list
-        dirs=( ci/!(compose-shared-*)/docker-compose.yml )
-        dirs=( "${dirs[@]%/docker-compose.yml}" )
-        dirs=( "${dirs[@]#ci/}" )
-
-        if [[ "${IS_PULL_REQUEST}" = 'true' && "${FULL_TEST_MODE}" != 'true' ]]; then
-          # For PRs without full mode: filter to only PHP 8.2 configurations
-          ci/parse_docker_dir.sh "${dirs[@]}" |
-            jq -rc --arg is_pr "${IS_PULL_REQUEST}" 'map({
-              docker_dir: .output.docker_dir,
-              php: .output.php,
-              display_name: "PHP \(.output.php) - \(.output.webserver) - \(.output.database) \(.output.db)",
-              save_composer_cache: .output.save_composer_cache,
-              save_node_cache: .output.save_node_cache
-            }) | map(select(.php == "8.2")) | "configs=\(.)"' >> "$GITHUB_OUTPUT"
-        else
-          # For PRs with full mode or pushes: include all configurations
-          ci/parse_docker_dir.sh "${dirs[@]}" |
-            jq -rc 'map({
-              docker_dir: .output.docker_dir,
-              display_name: "PHP \(.output.php) - \(.output.webserver) - \(.output.database) \(.output.db)",
-              save_composer_cache: .output.save_composer_cache,
-              save_node_cache: .output.save_node_cache
-            }) | "configs=\(.)"' >> "$GITHUB_OUTPUT"
-        fi
-    outputs:
-      configs: ${{ steps.docker-dirs.outputs.configs }}
-  build:
-    name: ${{ matrix.config.display_name }}
-    needs: collect
+  ##
+  # PR builds: PHP 8.2 configurations only for fast feedback.
+  # Skipped when "test-full" label is present (test-full runs instead).
+  test-pr:
+    name: PHP ${{ matrix.php }} - ${{ matrix.webserver }}
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'test-full')
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJson(needs.collect.outputs.configs) }}
+        php: ['8.2']
+        webserver: [apache, nginx]
     uses: ./.github/workflows/test.yml
     secrets: inherit
     with:
-      docker_dir: ${{ matrix.config.docker_dir }}
-      display_name: ${{ matrix.config.display_name }}
-      # Enable coverage for one config: apache_82_118 on PRs (oldest PHP), apache_84_114 on push
-      # Full coverage for all configs runs in scheduled nightly workflow
-      enable_coverage: ${{ (github.event_name == 'pull_request' && matrix.config.docker_dir == 'apache_82_118') || (github.event_name != 'pull_request' && matrix.config.docker_dir == 'apache_84_114') }}
-      save_composer_cache: ${{ matrix.config.save_composer_cache == 'true' }}
-      save_node_cache: ${{ matrix.config.save_node_cache == 'true' }}
+      docker_dir: ${{ matrix.webserver }}_82${{ matrix.webserver == 'apache' && '_118' || '' }}
+      display_name: PHP ${{ matrix.php }} - ${{ matrix.webserver }}
+      enable_coverage: ${{ matrix.webserver == 'apache' }}
+      save_composer_cache: true
+      save_node_cache: true
+
+  ##
+  # Full builds: all configurations.
+  # Runs on push to master/rel-* or PRs with "test-full" label.
+  #
+  # Matrix structure:
+  # - php × webserver creates the base grid
+  # - exclude removes invalid combos (no apache for 8.5/8.6, and PHP 8.4 apache base entry)
+  # - include adds PHP 8.4 apache with explicit database variants
+  #
+  # To add a new configuration:
+  # 1. Add the ci/<docker_dir>/docker-compose.yml file
+  # 2. Update the matrix below (and in test-scheduled.yml)
+  test-full:
+    name: PHP ${{ matrix.php }} - ${{ matrix.webserver }}${{ matrix.db && format(' - {0}', matrix.db) || '' }}
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'test-full')
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
+        webserver: [apache, nginx]
+        db: ['']
+        exclude:
+        - php: '8.5'
+          webserver: apache
+        - php: '8.6'
+          webserver: apache
+        - php: '8.4'
+          webserver: apache
+          db: ''
+        include:
+        - { php: '8.4', webserver: apache, db: mysql 5.7, db_suffix: '57' }
+        - { php: '8.4', webserver: apache, db: mysql 8.0, db_suffix: '80' }
+        - { php: '8.4', webserver: apache, db: mysql 8.4, db_suffix: '84' }
+        - { php: '8.4', webserver: apache, db: mysql 9.3, db_suffix: '93' }
+        - { php: '8.4', webserver: apache, db: mariadb 10.6, db_suffix: '106' }
+        - { php: '8.4', webserver: apache, db: mariadb 10.11, db_suffix: '1011' }
+        - { php: '8.4', webserver: apache, db: mariadb 11.4, db_suffix: '114' }
+        - { php: '8.4', webserver: apache, db: mariadb 11.8, db_suffix: '118' }
+        - { php: '8.4', webserver: apache, db: mariadb 12.0, db_suffix: '120' }
+    uses: ./.github/workflows/test.yml
+    secrets: inherit
+    with:
+      docker_dir: ${{ matrix.webserver }}_${{ matrix.php == '8.2' && '82' || matrix.php == '8.3' && '83' || matrix.php == '8.4' && '84' || matrix.php == '8.5' && '85' || '86' }}${{ matrix.webserver == 'apache' && format('_{0}', matrix.db_suffix || '118') || '' }}
+      display_name: PHP ${{ matrix.php }} - ${{ matrix.webserver }}${{ matrix.db && format(' - {0}', matrix.db) || '' }}
+      enable_coverage: ${{ matrix.php == '8.4' && matrix.webserver == 'apache' && (matrix.db_suffix || '118') == '114' }}
+      save_composer_cache: true
+      save_node_cache: true
