@@ -46,7 +46,7 @@ if (!empty($session->get('pid')) && !empty($session->get('patient_portal_onsite_
     define('IS_DASHBOARD', $session->get('authUser'));
     define('IS_PORTAL', false);
 }
-$srcdir = $globalsBag->getString('srcdir');
+$srcdir = $globalsBag->getKernel()->getSrcDir();
 require_once("$srcdir/patient.inc.php");
 require_once("$srcdir/options.inc.php");
 require_once("$srcdir/classes/Document.class.php");
@@ -578,10 +578,10 @@ function getAuthPortalUsers()
                                 <a class="nav-link" data-toggle="pill" href="javascript:;" ng-click="isTrashSelected()"><span class="badge float-right">{{deletedItems.length}}</span><?php echo xlt('Archive'); ?></a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="<?php echo $globalsBag->getString('web_root') ?>/portal/patient/provider" ng-show="!isPortal"><?php echo xlt('Exit Mail'); ?></a>
+                                <a class="nav-link" href="<?php echo $globalsBag->getKernel()->getWebRoot() ?>/portal/patient/provider" ng-show="!isPortal"><?php echo xlt('Exit Mail'); ?></a>
                             </li>
                             <!--<li class="nav-item">
-                                <a class="nav-link" href="javascript:;" onclick='window.location.replace("<?php /*echo $GLOBALS['web_root'] */ ?>/portal/home.php")' ng-show="isPortal"><?php /*echo xlt('Exit'); */ ?></a>
+                                <a class="nav-link" href="javascript:;" onclick='window.location.replace("<?php /*echo \OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getWebRoot() */ ?>/portal/home.php")' ng-show="isPortal"><?php /*echo xlt('Exit'); */ ?></a>
                             </li>-->
                         </ul>
                     </div>
@@ -616,7 +616,7 @@ function getAuthPortalUsers()
                                         <a href="javascript:;" onclick='window.location.replace("./messages.php")' ng-show="isPortal" class="dropdown-item"><i class="fa fa-sync"></i> <?php echo xlt('Refresh'); ?></a>
                                     </li>
                                     <li>
-                                        <a href="<?php echo $globalsBag->getString('web_root') ?>/portal/patient/provider" ng-show="!isPortal" class="dropdown-item"><i class="fa fa-home"></i> <?php echo xlt('Return Home'); ?></a>
+                                        <a href="<?php echo $globalsBag->getKernel()->getWebRoot() ?>/portal/patient/provider" ng-show="!isPortal" class="dropdown-item"><i class="fa fa-home"></i> <?php echo xlt('Return Home'); ?></a>
                                     </li>
                                 </ul>
                             </div>

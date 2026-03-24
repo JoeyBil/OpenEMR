@@ -54,7 +54,7 @@ if (!empty($session->get('pid')) && !empty($session->get('patient_portal_onsite_
 $ignoreAuth_onsite_portal = true;
 
 require_once("../interface/globals.php");
-require_once("{$globalsBag->getString('srcdir')}/patient.inc.php");
+require_once("{$globalsBag->getKernel()->getSrcDir()}/patient.inc.php");
 require_once(__DIR__ . "/../library/appointments.inc.php");
 
 
@@ -417,7 +417,7 @@ if ($_REQUEST['providerid']) {
             $('.datepicker').datetimepicker({
                 <?php $datetimepicker_timepicker = false; ?>
                 <?php $datetimepicker_formatInput = true; ?>
-                <?php require($globalsBag->getString('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+                <?php require($globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
                 <?php // can add any additional javascript settings to datetimepicker here; need to prepend first setting with a comma ?>
             });
 

@@ -160,7 +160,7 @@ if (empty($form_patient)) {
     <?php $datetimepicker_timepicker = false; ?>
     <?php $datetimepicker_showseconds = false; ?>
     <?php $datetimepicker_formatInput = true; ?>
-    <?php require(OEGlobalsBag::getInstance()->get('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+    <?php require(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
     <?php // can add any additional javascript settings to datetimepicker here; need to prepend first setting with a comma ?>
   });
  });
@@ -301,7 +301,7 @@ if (!(empty($_POST['start']) || empty($_POST['end']))) {
         /*
         $inclookupres = sqlStatement("select distinct formdir from forms where pid='".$pids[$iCounter]."'");
         while($result = sqlFetchArray($inclookupres)) {
-        include_once("{$GLOBALS['incdir']}/forms/" . $result["formdir"] . "/report.php");
+        include_once("{\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getIncludeRoot()}/forms/" . $result["formdir"] . "/report.php");
         }
         */
 

@@ -9,7 +9,7 @@ class CqmServiceManager
 {
     public static function makeCqmClient()
     {
-        $servicePath = OEGlobalsBag::getInstance()->get('fileroot') . DIRECTORY_SEPARATOR .
+        $servicePath = OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . DIRECTORY_SEPARATOR .
             'ccdaservice/node_modules' . DIRECTORY_SEPARATOR .
             'oe-cqm-service' . DIRECTORY_SEPARATOR .
             'server.js';

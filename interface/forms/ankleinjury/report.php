@@ -15,7 +15,7 @@
 use OpenEMR\Core\OEGlobalsBag;
 
 require_once(__DIR__ . '/../../globals.php');
-require_once(OEGlobalsBag::getInstance()->get("srcdir") . "/api.inc.php");
+require_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/api.inc.php");
 
 function ankleinjury_report($pid, $encounter, $cols, $id): void
 {

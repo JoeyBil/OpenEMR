@@ -31,14 +31,14 @@ if ($this->exclude) {
     $exclude = $this->exclude;
 }
 
-    echo "<script>var register='" . attr($this->register) . "';var recid='" . attr($this->recid) . "';var webRoot='" . $globalsBag->getString('web_root') . "';var cpid='" . attr($this->cpid) . "';var cuser='" . attr($this->cuser) . "';</script>";
+    echo "<script>var register='" . attr($this->register) . "';var recid='" . attr($this->recid) . "';var webRoot='" . $globalsBag->getKernel()->getWebRoot() . "';var cpid='" . attr($this->cpid) . "';var cuser='" . attr($this->cuser) . "';</script>";
 
     $this->display('_modalFormHeader.tpl.php');
 ?>
 
 <script>
     // bring in the datepicker and datetimepicker localization and setting elements
-    <?php require($globalsBag->getString('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4-alternate.js.php'); ?>
+    <?php require($globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4-alternate.js.php'); ?>
 
     $LAB.script("scripts/app/patientdata.js?v=<?php echo $globalsBag->get('v_js_includes'); ?>").wait(function(){
         $(function () {

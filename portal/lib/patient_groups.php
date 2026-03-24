@@ -14,7 +14,7 @@ use OpenEMR\Services\DocumentTemplates\DocumentTemplateService;
 
 require_once('./../../interface/globals.php');
 $globalsBag = OEGlobalsBag::getInstance();
-require_once("{$globalsBag->getString('srcdir')}/patient.inc.php");
+require_once("{$globalsBag->getKernel()->getSrcDir()}/patient.inc.php");
 
 $templateService = new DocumentTemplateService();
 $group_list =  $templateService->fetchDefaultGroups();
@@ -102,7 +102,7 @@ if (!isset($_GET['render_group_assignments'])) {
         Header::setupHeader(['opener','datetime-picker', 'sortablejs']);
     } else {
         Header::setupHeader(['opener','datetime-picker']); ?>
-        <script src="<?php echo $globalsBag->getString('web_root'); ?>/portal/public/assets/sortablejs/Sortable.min.js?v=<?php echo $globalsBag->get('v_js_includes'); ?>"></script>
+        <script src="<?php echo $globalsBag->getKernel()->getWebRoot(); ?>/portal/public/assets/sortablejs/Sortable.min.js?v=<?php echo $globalsBag->get('v_js_includes'); ?>"></script>
     <?php } ?>
 </head>
 <style>
@@ -193,7 +193,7 @@ if (!isset($_GET['render_group_assignments'])) {
                     <?php $datetimepicker_timepicker = false; ?>
                     <?php $datetimepicker_showseconds = false; ?>
                     <?php $datetimepicker_formatInput = true; ?>
-                    <?php require($globalsBag->getString('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+                    <?php require($globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
                 });
             } else {
                 $('#searchparm').datetimepicker("destroy");
@@ -354,7 +354,7 @@ if (!isset($_GET['render_group_assignments'])) {
         Header::setupHeader(['opener','datetime-picker', 'sortablejs']);
     } else {
         Header::setupHeader(['opener','datetime-picker']); ?>
-        <script src="<?php echo $globalsBag->getString('web_root'); ?>/portal/public/assets/sortablejs/Sortable.min.js?v=<?php echo $globalsBag->get('v_js_includes'); ?>"></script>
+        <script src="<?php echo $globalsBag->getKernel()->getWebRoot(); ?>/portal/public/assets/sortablejs/Sortable.min.js?v=<?php echo $globalsBag->get('v_js_includes'); ?>"></script>
     <?php } ?>
 </head>
 <style>

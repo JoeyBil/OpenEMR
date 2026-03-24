@@ -161,7 +161,7 @@ $form_regdate = $_POST['regdate'] ?? '' ? trim((string) $_POST['regdate']) : dat
 <head>
     <?php
     Header::setupHeader(['datetime-picker', 'opener']);
-    include_once(OEGlobalsBag::getInstance()->get('srcdir') . "/options.js.php");
+    include_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/options.js.php");
     ?>
 
     <script>
@@ -192,14 +192,14 @@ $form_regdate = $_POST['regdate'] ?? '' ? trim((string) $_POST['regdate']) : dat
                 <?php $datetimepicker_timepicker = false; ?>
                 <?php $datetimepicker_showseconds = false; ?>
                 <?php $datetimepicker_formatInput = true; ?>
-                <?php require(OEGlobalsBag::getInstance()->get('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+                <?php require(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
                 <?php // can add any additional javascript settings to datetimepicker here; need to prepend first setting with a comma ?>
             });
             $('.datetimepicker').datetimepicker({
                 <?php $datetimepicker_timepicker = true; ?>
                 <?php $datetimepicker_showseconds = false; ?>
                 <?php $datetimepicker_formatInput = true; ?>
-                <?php require(OEGlobalsBag::getInstance()->get('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+                <?php require(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
                 <?php // can add any additional javascript settings to datetimepicker here; need to prepend first setting with a comma ?>
             });
 
@@ -215,7 +215,7 @@ $form_regdate = $_POST['regdate'] ?? '' ? trim((string) $_POST['regdate']) : dat
                     return false;
                 }
                 const f = document.forms[0];
-                let url = <?php echo js_escape(OEGlobalsBag::getInstance()->get('web_root') . '/interface/new/new_search_popup.php'); ?>;
+                let url = <?php echo js_escape(OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . '/interface/new/new_search_popup.php'); ?>;
                 let flds = ['fname', 'mname', 'lname', 'DOB'];
                 let separator = '?';
                 for (let i = 0; i < flds.length; ++i) {

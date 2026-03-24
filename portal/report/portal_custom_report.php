@@ -47,9 +47,9 @@ if (!empty($session->get('pid')) && !empty($session->get('patient_portal_onsite_
 $ignoreAuth_onsite_portal = true;
 global $ignoreAuth_onsite_portal;
 
-$web_root = $globalsBag->getString('web_root');
+$web_root = $globalsBag->getKernel()->getWebRoot();
 
-$srcdir = $globalsBag->getString('srcdir');
+$srcdir = $globalsBag->getKernel()->getSrcDir();
 require_once('../../interface/globals.php');
 require_once("$srcdir/forms.inc.php");
 require_once("$srcdir/pnotes.inc.php");
@@ -61,8 +61,8 @@ require_once("$srcdir/classes/Document.class.php");
 require_once("$srcdir/classes/Note.class.php");
 require_once(__DIR__ . "/../../custom/code_types.inc.php");
 require_once("$srcdir/ESign/Api.php");
-require_once("{$globalsBag->getString("include_root")}/orders/single_order_results.inc.php");
-require_once("{$globalsBag->getString('fileroot')}/controllers/C_Document.class.php");
+require_once("{$globalsBag->getKernel()->getIncludeRoot()}/orders/single_order_results.inc.php");
+require_once("{$globalsBag->getKernel()->getProjectDir()}/controllers/C_Document.class.php");
 
 // For those who care that this is the patient report.
 $globalsBag->set('PATIENT_REPORT_ACTIVE', true);

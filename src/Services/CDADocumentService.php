@@ -46,7 +46,7 @@ class CDADocumentService extends BaseService
      */
     private function getXslPath(): string
     {
-        return OEGlobalsBag::getInstance()->get('fileroot') . self::XSL_PATH;
+        return OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . self::XSL_PATH;
     }
 
     /**
@@ -132,7 +132,7 @@ class CDADocumentService extends BaseService
         $content = $result->getContent();
         unset($result);
 
-        if (str_starts_with($content, 'ERROR:')) {
+        if (str_starts_with((string) $content, 'ERROR:')) {
             ServiceContainer::getLogger()->error("Error generating CCDA: {message}", ['message' => $content]);
             throw new Exception(xlt("Error generating CCDA") . ": " . $content);
         }

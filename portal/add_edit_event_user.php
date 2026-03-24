@@ -45,7 +45,7 @@ if (!empty($session->get('pid')) && !empty($session->get('patient_portal_onsite_
 
 $ignoreAuth_onsite_portal = true;
 global $ignoreAuth_onsite_portal;
-$srcdir = $globalsBag->getString('srcdir');
+$srcdir = $globalsBag->getKernel()->getSrcDir();
 require_once("../interface/globals.php");
 require_once("$srcdir/patient.inc.php");
 require_once("$srcdir/forms.inc.php");

@@ -39,7 +39,7 @@
  */
 
 require_once("../../../../interface/globals.php");
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get('fileroot') . "/library/patient.inc.php");
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/library/patient.inc.php");
 
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Common\Session\SessionWrapperFactory;
@@ -51,7 +51,7 @@ if (!CsrfUtils::verifyCsrfToken($_GET["csrf_token_form"], session: $session)) {
     CsrfUtils::csrfNotVerified();
 }
 
-$chartpath = OEGlobalsBag::getInstance()->get('fileroot') . "/interface/forms/vitals/growthchart/";
+$chartpath = OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/interface/forms/vitals/growthchart/";
 $name = "";
 $pid = $_GET['pid'];
 

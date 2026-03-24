@@ -32,14 +32,14 @@ $is_portal = $this->is_portal;
 $is_dashboard = (empty($is_module) && empty($is_portal));
 $category = $this->save_catid;
 $new_filename = $this->new_filename;
-$webroot = $globalsBag->getString('web_root');
+$webroot = $globalsBag->getKernel()->getWebRoot();
 $encounter = '';
 $include_auth = true;
 $auto_render = $this->auto_render ?? 0;
 $audit_render = $this->audit_render ?? 0;
 $auto_render_name = $this->auto_render_name ?? '';
 $referer_flag = $this->referer_flag ?? 0;
-$assets_static_relative = $globalsBag->get('assets_static_relative');
+$assets_static_relative = $globalsBag->getKernel()->getAssetsRelative();
 $v_js_includes = $globalsBag->get('v_js_includes');
 $allow_portal_uploads = $globalsBag->getBoolean('allow_portal_uploads');
 
@@ -162,7 +162,7 @@ $templateService = new DocumentTemplateService();
 </head>
 <body class="p-0 m-0 mt-1">
     <script>
-        <?php require($globalsBag->get('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4-alternate.js.php'); ?>
+        <?php require($globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4-alternate.js.php'); ?>
         $LAB.script("<?php echo $webroot; ?>/portal/patient/scripts/app/onsitedocuments.js?v=<?php echo $v_js_includes; ?>").wait().script(
             "<?php echo $webroot; ?>/portal/patient/scripts/app/onsiteportalactivities.js?v=<?php echo $v_js_includes; ?>").
         wait(function () {

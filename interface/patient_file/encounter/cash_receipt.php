@@ -86,7 +86,7 @@ if ($date_result = sqlQuery("select date from form_encounter where encounter=? a
 
  $inclookupres = sqlStatement("select distinct formdir from forms where pid=?", [$pid]);
 while ($result = sqlFetchArray($inclookupres)) {
-    include_once(OEGlobalsBag::getInstance()->get('incdir') . "/forms/" . $result["formdir"] . "/report.php");
+    include_once(OEGlobalsBag::getInstance()->getKernel()->getIncludeRoot() . "/forms/" . $result["formdir"] . "/report.php");
 }
 
  $printed = false;

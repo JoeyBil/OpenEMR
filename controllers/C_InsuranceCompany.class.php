@@ -14,8 +14,8 @@ class C_InsuranceCompany extends Controller
         parent::__construct();
         $this->icompanies = [];
         $this->template_dir = __DIR__ . "/templates/insurance_companies/";
-        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . attr($_SERVER['QUERY_STRING']));
-        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "practice_settings&insurance_company&");
+        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . attr($_SERVER['QUERY_STRING']));
+        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "practice_settings&insurance_company&");
         $this->assign("STYLE", OEGlobalsBag::getInstance()->get('style'));
         $this->assign("SUPPORT_ENCOUNTER_CLAIMS", OEGlobalsBag::getInstance()->getBoolean('support_encounter_claims'));
         $this->assign("SUPPORT_ELIGIBILITY_REQUESTS", OEGlobalsBag::getInstance()->getBoolean('enable_eligibility_requests'));
@@ -37,7 +37,7 @@ class C_InsuranceCompany extends Controller
         $this->assign("x12_partners", $x->_utility_array($x->x12_partner_factory()));
 
         $this->assign("insurancecompany", $this->icompanies[0]);
-        return $this->fetch(OEGlobalsBag::getInstance()->get('template_dir') . "insurance_companies/" . $this->template_mod . "_edit.html");
+        return $this->fetch(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "insurance_companies/" . $this->template_mod . "_edit.html");
     }
 
     public function list_action()
@@ -68,7 +68,7 @@ class C_InsuranceCompany extends Controller
             usort($iCompanies, fn($a, $b): int => strcasecmp($a['name'] ?? '', $b['name'] ?? ''));
         }
         $templateVars = [
-            'CURRENT_ACTION' => OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "practice_settings&insurance_company&"
+            'CURRENT_ACTION' => OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "practice_settings&insurance_company&"
             ,'icompanies' => $iCompanies
         ];
 
@@ -90,6 +90,6 @@ class C_InsuranceCompany extends Controller
         $this->icompanies[0]->populate();
 
         $_POST['process'] = "";
-        header('Location:' . OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "practice_settings&insurance_company&action=list");//Z&H
+        header('Location:' . OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "practice_settings&insurance_company&action=list");//Z&H
     }
 }

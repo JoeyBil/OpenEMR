@@ -1,6 +1,6 @@
 <?php
 
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get('fileroot') . '/custom/code_types.inc.php');
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/custom/code_types.inc.php');
 
 use OpenEMR\Common\Acl\AclExtended;
 use OpenEMR\Common\Twig\TwigContainer;
@@ -18,9 +18,9 @@ class C_DocumentCategory extends Controller
     {
         parent::__construct();
         $this->document_categories = [];
-        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . ($_SERVER['QUERY_STRING'] ?? ''));
-        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "practice_settings&document_category&");
-        $this->link = OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "document_category&";
+        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . ($_SERVER['QUERY_STRING'] ?? ''));
+        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "practice_settings&document_category&");
+        $this->link = OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "document_category&";
         $this->assign("STYLE", OEGlobalsBag::getInstance()->get('style'));
         $this->assign("V_JS_INCLUDES", OEGlobalsBag::getInstance()->get('v_js_includes'));
 

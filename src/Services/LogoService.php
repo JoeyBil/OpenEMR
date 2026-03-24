@@ -75,7 +75,7 @@ class LogoService
     public function getLogo(string $type, string $filename = "logo.*"): string
     {
         $siteDir = OEGlobalsBag::getInstance()->get('OE_SITE_DIR') . "/images/logos/" . $type . "/";
-        $publicDir = OEGlobalsBag::getInstance()->get('images_static_absolute') . "/logos/" . $type . "/";
+        $publicDir = OEGlobalsBag::getInstance()->getKernel()->getImagesAbsolute() . "/logos/" . $type . "/";
         $paths = [];
 
         if ($this->fs->exists($publicDir)) {
@@ -118,7 +118,7 @@ class LogoService
     {
         $paths = [
             OEGlobalsBag::getInstance()->get('OE_SITE_DIR') => OEGlobalsBag::getInstance()->get('OE_SITE_WEBROOT'),
-            OEGlobalsBag::getInstance()->get('images_static_absolute') => OEGlobalsBag::getInstance()->get('images_static_relative'),
+            OEGlobalsBag::getInstance()->getKernel()->getImagesAbsolute() => OEGlobalsBag::getInstance()->getKernel()->getImagesRelative(),
         ];
         if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
             $path = str_replace('\\', '/', $path);

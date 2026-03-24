@@ -633,7 +633,7 @@ class EhiExporter
     {
         $additionalAssets = [
             'form_painmap' => [
-                ['name' => 'images/painmap.png', 'path' => OEGlobalsBag::getInstance()->get('webserver_root') . "/interface/forms/painmap/templates/painmap.png"]
+                ['name' => 'images/painmap.png', 'path' => OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/interface/forms/painmap/templates/painmap.png"]
             ]
         ];
         $assets = $additionalAssets[$tableName] ?? [];
@@ -727,7 +727,7 @@ class EhiExporter
     {
         $maxDocSize = QueryUtils::fetchSingleValue("select max(size) as size FROM documents WHERE foreign_id != 0", 'size', []);
         $totalPatients = QueryUtils::fetchSingleValue("select count(*) as cnt FROM patient_data", 'cnt', []);
-        $freeSpace = disk_free_space(OEGlobalsBag::getInstance()->get('OE_SITES_BASE'));
+        $freeSpace = disk_free_space(OEGlobalsBag::getInstance()->getKernel()->getSitesBase());
         if ($freeSpace === false) {
             $freeSpace = xl("Could not read disk space");
         } else {
@@ -745,7 +745,7 @@ class EhiExporter
     private function addDocumentationReadme(\ZipArchive $zip)
     {
         $readmeContents = $this->twig->render(Bootstrap::MODULE_NAME . '/README.text.twig', [
-            'webBaseUrl' => OEGlobalsBag::getInstance()->get('site_addr_oath') . OEGlobalsBag::getInstance()->get('webroot')
+            'webBaseUrl' => OEGlobalsBag::getInstance()->get('site_addr_oath') . OEGlobalsBag::getInstance()->getKernel()->getWebRoot()
             // TODO: @brady.miller do we have a latest certified release version stored anywhere?
             ,'certifiedReleaseVersion' => Bootstrap::CERTIFIED_RELEASE_VERSION
         ]);

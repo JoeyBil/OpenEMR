@@ -188,15 +188,15 @@ class Header
         $assets = array_filter($assets, static fn ($asset): bool => is_string($asset) && trim($asset) !== '');
 
         // @TODO Hard coded the path to the config file, not good RD 2017-05-27
-        $map = self::readConfigFile(OEGlobalsBag::getInstance()->get('fileroot') . "/config/config.yaml");
+        $map = self::readConfigFile(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/config/config.yaml");
         self::$scripts = [];
         self::$links = [];
 
         self::parseConfigFile($map, $assets);
 
         /* adding custom assets in addition */
-        if (is_file(OEGlobalsBag::getInstance()->get('fileroot') . "/custom/assets/custom.yaml")) {
-            $customMap = self::readConfigFile(OEGlobalsBag::getInstance()->get('fileroot') . "/custom/assets/custom.yaml");
+        if (is_file(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/custom/assets/custom.yaml")) {
+            $customMap = self::readConfigFile(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/custom/assets/custom.yaml");
             self::parseConfigFile($customMap, $assets);
         }
 
@@ -437,6 +437,6 @@ class Header
     private static function getCurrentFile()
     {
         //remove web root and query string
-        return str_replace(OEGlobalsBag::getInstance()->get('webroot') . '/', '', strtok($_SERVER["REQUEST_URI"], '?'));
+        return str_replace(OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . '/', '', strtok($_SERVER["REQUEST_URI"], '?'));
     }
 }

@@ -17,12 +17,12 @@ namespace ESign;
 
 use OpenEMR\Core\OEGlobalsBag;
 
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/FactoryIF.php';
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/Form/Configuration.php';
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/Form/Signable.php';
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/Form/LBF/Signable.php';
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/Form/Button.php';
-require_once OEGlobalsBag::getInstance()->get('srcdir') . '/ESign/Form/Log.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/FactoryIF.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/Form/Configuration.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/Form/Signable.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/Form/LBF/Signable.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/Form/Button.php';
+require_once OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/ESign/Form/Log.php';
 
 class Form_Factory implements FactoryIF
 {

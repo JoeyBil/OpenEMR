@@ -245,7 +245,7 @@ $viewArgs = [
     'displayAck' => $globalsBag->getBoolean('display_acknowledgements_on_login'),
     'hasSession' => true,
     'cookieText' => $cookie,
-    'regConstants' => json_encode(['webroot' => $globalsBag->get('webroot')]),
+    'regConstants' => json_encode(['webroot' => $globalsBag->getKernel()->getWebRoot()]),
     'siteID' => $session->get('site_id'),
     'showLabels' => $globalsBag->getBoolean('show_labels_on_login_form'),
     'displayPrimaryLogo' => $globalsBag->getBoolean('show_primary_logo'),

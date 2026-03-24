@@ -58,15 +58,15 @@ class C_Document extends Controller
         $this->patientService = new PatientService();
         $this->documents = [];
         $this->template_mod = $template_mod;
-        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . attr($_SERVER['QUERY_STRING'] ?? ''));
-        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "document&");
+        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . attr($_SERVER['QUERY_STRING'] ?? ''));
+        $this->assign("CURRENT_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "document&");
 
         if (php_sapi_name() !== 'cli') {
             // skip when this is being called via command line for the ccda importing
             $this->assign("CSRF_TOKEN_FORM", CsrfUtils::collectCsrfToken($session));
         }
 
-        $this->assign("IMAGES_STATIC_RELATIVE", OEGlobalsBag::getInstance()->get('images_static_relative'));
+        $this->assign("IMAGES_STATIC_RELATIVE", OEGlobalsBag::getInstance()->getKernel()->getImagesRelative());
 
         //get global config options for this namespace
         $this->_config = OEGlobalsBag::getInstance()->get('oer_config')['documents'];
@@ -120,7 +120,7 @@ class C_Document extends Controller
         $templates_list = $this->templateService->renderPortalTemplateMenu($patient_id, '-patient-', false) ?? [];
         $this->assign("TEMPLATES_LIST_PATIENT", $templates_list);
 
-        $activity = $this->fetch(OEGlobalsBag::getInstance()->get('template_dir') . "documents/" . $this->template_mod . "_upload.html");
+        $activity = $this->fetch(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "documents/" . $this->template_mod . "_upload.html");
         $this->assign("activity", $activity);
         return $this->list_action($patient_id);
     }
@@ -361,7 +361,7 @@ class C_Document extends Controller
         $this->assign("error", $error);
         //$this->_state = false;
         $_POST['process'] = "";
-        //return $this->fetch($GLOBALS['template_dir'] . "documents/" . $this->template_mod . "_upload.html");
+        //return $this->fetch(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "documents/" . $this->template_mod . "_upload.html");
     }
 
     public function note_action_process($patient_id)
@@ -475,8 +475,8 @@ class C_Document extends Controller
         $this->assign("NOTE_ACTION", $this->_link("note"));
         $this->assign("MOVE_ACTION", $this->_link("move") . "document_id=" . urlencode((string) $d->get_id()) . "&process=true");
         $this->assign("hide_encryption", OEGlobalsBag::getInstance()->getBoolean('hide_document_encryption'));
-        $this->assign("assets_static_relative", OEGlobalsBag::getInstance()->get('assets_static_relative'));
-        $this->assign("webroot", OEGlobalsBag::getInstance()->get('webroot'));
+        $this->assign("assets_static_relative", OEGlobalsBag::getInstance()->getKernel()->getAssetsRelative());
+        $this->assign("webroot", OEGlobalsBag::getInstance()->getKernel()->getWebRoot());
 
         // Added by Rod to support document delete:
         $delete_string = '';
@@ -576,7 +576,7 @@ class C_Document extends Controller
 
         $this->assign("tree_html_listbox", $treeMenu_listbox->toHTML());
 
-        $activity = $this->fetch(OEGlobalsBag::getInstance()->get('template_dir') . "documents/" . $this->template_mod . "_view.html");
+        $activity = $this->fetch(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "documents/" . $this->template_mod . "_view.html");
         $this->assign("activity", $activity);
 
         return $this->list_action($patient_id);
@@ -1186,7 +1186,7 @@ class C_Document extends Controller
         $this->assign('is_new_referer', $is_new_referer);
         $this->assign('new_title', xlt("New Documents"));
 
-        return $this->fetch(OEGlobalsBag::getInstance()->get('template_dir') . "documents/" . $this->template_mod . "_list.html");
+        return $this->fetch(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "documents/" . $this->template_mod . "_list.html");
     }
 
     public function &array_recurse($array, $patient_id, $categories = [])

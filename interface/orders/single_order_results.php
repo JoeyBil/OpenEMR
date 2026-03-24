@@ -13,7 +13,7 @@
  */
 
 require_once(__DIR__ . '/../globals.php');
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get("include_root") . "/orders/single_order_results.inc.php");
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getIncludeRoot() . "/orders/single_order_results.inc.php");
 
 use Mpdf\Mpdf;
 use OpenEMR\Common\Acl\AccessDeniedHelper;
@@ -62,7 +62,7 @@ if (!empty($_POST['form_sign']) && !empty($_POST['form_sign_list'])) {
 if (!empty($_POST['form_send_to_portal'])) {
   // Borrowing the general strategy here from custom_report.php.
   // See also: http://wiki.spipu.net/doku.php?id=html2pdf:en:v3:output
-    require_once(OEGlobalsBag::getInstance()->get("include_root") . "/cmsportal/portal.inc.php");
+    require_once(OEGlobalsBag::getInstance()->getKernel()->getIncludeRoot() . "/cmsportal/portal.inc.php");
     $config_mpdf = Config_Mpdf::getConfigMpdf();
     $pdf = new mPDF($config_mpdf);
     if ($session->get('language_direction') === 'rtl') {
@@ -106,7 +106,7 @@ body {
 
 <script src="../../library/topdialog.js"></script>
 <script>
-    <?php require(OEGlobalsBag::getInstance()->get('srcdir') . "/restoreSession.php"); ?>
+    <?php require(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/restoreSession.php"); ?>
 </script>
 
 </head>

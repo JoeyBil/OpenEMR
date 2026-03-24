@@ -41,14 +41,19 @@ class TwigContainer
      */
     public function __construct(?string $path = null, ?Kernel $kernel = null)
     {
-        $this->paths[] = OEGlobalsBag::getInstance()->get('fileroot') . '/templates';
+        if (null !== $kernel) {
+            $this->kernel = $kernel;
+        }
+
+        $globalsBag = OEGlobalsBag::getInstance();
+        $resolvedKernel = $this->kernel ?? ($globalsBag->hasKernel() ? $globalsBag->getKernel() : null);
+        $templateRoot = $resolvedKernel !== null
+            ? $resolvedKernel->getProjectDir()
+            : $globalsBag->getString('fileroot');
+        $this->paths[] = $templateRoot . '/templates';
 
         if (!empty($path)) {
             $this->addPath($path);
-        }
-
-        if (null !== $kernel) {
-            $this->kernel = $kernel;
         }
     }
 

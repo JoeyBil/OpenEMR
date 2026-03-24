@@ -76,7 +76,7 @@ GlobalConfig::$WEB_ROOT = $globalsBag->get('qualified_site_addr');
 if ($globalsBag->getBoolean('portal_onsite_two_basepath')) {
     GlobalConfig::$ROOT_URL = GlobalConfig::$WEB_ROOT . '/portal/patient/';
 } else {
-    GlobalConfig::$ROOT_URL = $globalsBag->get('web_root') . '/portal/patient/';
+    GlobalConfig::$ROOT_URL = $globalsBag->getKernel()->getWebRoot() . '/portal/patient/';
 }
 
 
