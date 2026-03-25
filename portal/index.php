@@ -56,7 +56,7 @@ require_once __DIR__ . "/lib/appsql.class.php";
 $logit = new ApplicationTable();
 
 //For redirect if the site on session does not match
-$landingpage = $globalsBag->getString('web_root') . "/portal/index.php?site=" . urlencode((string) $session->get('site_id', ''));
+$landingpage = $globalsBag->getKernel()->getWebRoot() . "/portal/index.php?site=" . urlencode((string) $session->get('site_id', ''));
 $logoService = new LogoService();
 $logoSrc = $logoService->getLogo("portal/login/primary");
 $logo2ndSrc = $logoService->getLogo("portal/login/secondary"); /*rm - add secondary logo */
@@ -110,12 +110,12 @@ if (!empty($_REQUEST['service_auth'] ?? null)) {
         CsrfUtils::setupCsrfKey($session);
         $twig = new TwigContainer(null, $globalsBag->getKernel());
         echo $twig->getTwig()->render('portal/login/autologin.html.twig', [
-            'action' => $globalsBag->getString('web_root') . '/portal/index.php',
+            'action' => $globalsBag->getKernel()->getWebRoot() . '/portal/index.php',
             'service_auth' => text($_GET['service_auth']),
             'target' => text($_GET['target'] ?? null),
             'csrf_token' => CsrfUtils::collectCsrfToken($session, 'autologin'),
             'pagetitle' => xl("OpenEMR Patient Portal"),
-            'images_static_relative' => $globalsBag->get('images_static_relative') ?? '',
+            'images_static_relative' => $globalsBag->getKernel()->getImagesRelative() ?? '',
             'pin_required' => $pin_required,
         ]);
         exit;
@@ -703,7 +703,7 @@ if (!($session->has('password_update') || ($globalsBag->getBoolean('portal_two_p
 
     <script>
         var tab_mode = true;
-        var webroot_url = <?php echo js_escape($globalsBag->get('web_root')) ?>;
+        var webroot_url = <?php echo js_escape($globalsBag->getKernel()->getWebRoot()) ?>;
 
         function restoreSession() {
             //dummy functions so the dlgopen function will work in the patient portal
@@ -725,7 +725,7 @@ if (!($session->has('password_update') || ($globalsBag->getBoolean('portal_two_p
                 <?php $datetimepicker_timepicker = false; ?>
                 <?php $datetimepicker_showseconds = false; ?>
                 <?php $datetimepicker_formatInput = false; ?>
-                <?php require $globalsBag->get('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'; ?>
+                <?php require $globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'; ?>
             });
             $(document.body).on('hidden.bs.modal', function () {
                 callServer('cleanup');

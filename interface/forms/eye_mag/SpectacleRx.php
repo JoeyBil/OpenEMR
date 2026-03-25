@@ -1238,7 +1238,7 @@ if ($REFTYPE == "CTL") {
             </tr>
             <tr>
                 <?php
-                    $signature = OEGlobalsBag::getInstance()->get("webserver_root") . "/interface/forms/eye_mag/images/sign_" . attr($session->get('authUserID')) . ".jpg";
+                    $signature = OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/interface/forms/eye_mag/images/sign_" . attr($session->get('authUserID')) . ".jpg";
                 if (file_exists($signature)) {
                     ?>
                 <td class="center" style="margin:25px auto;">

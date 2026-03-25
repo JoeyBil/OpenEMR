@@ -35,8 +35,8 @@ use Twig\Error\SyntaxError;
 // Need access to classes, so run autoloader now instead of in globals.php.
 require_once(__DIR__ . "/../vendor/autoload.php");
 $globalsBag = OEGlobalsBag::getInstance();
-$srcdir = $globalsBag->getString('srcdir');
-$web_root = $globalsBag->getString('web_root');
+$srcdir = $globalsBag->getKernel()->getSrcDir();
+$web_root = $globalsBag->getKernel()->getWebRoot();
 
 require_once('verify_session.php');
 require_once("$srcdir/patient.inc.php");
@@ -239,7 +239,7 @@ function buildNav($newcnt, $pid, $result): array
                     'messageCount' => $newcnt ?? 0,
                 ],
                 [
-                    'url' => $globalsBag->getString('web_root') . '/portal/patient/onsitedocuments?pid=' . urlencode((string) $pid),
+                    'url' => $globalsBag->getKernel()->getWebRoot() . '/portal/patient/onsitedocuments?pid=' . urlencode((string) $pid),
                     'label' => xl('Forms and Documents'),
                     'icon' => 'fa-file',
                 ],
@@ -358,14 +358,14 @@ try {
         'newcnt' => $newcnt,
         'menuLogo' => $logoService->getLogo('portal/menu/primary'),
         'allow_portal_appointments' => $globalsBag->getBoolean('allow_portal_appointments'),
-        'web_root' => $globalsBag->get('web_root'),
+        'web_root' => $globalsBag->getKernel()->getWebRoot(),
         'payment_gateway' => $globalsBag->get('payment_gateway'),
         'gateway_mode_production' => $globalsBag->getBoolean('gateway_mode_production'),
         'portal_two_payments' => $globalsBag->getBoolean('portal_two_payments'),
         'allow_portal_chat' => $globalsBag->get('allow_portal_chat') ?? false,
         'portal_onsite_document_download' => $globalsBag->getBoolean('portal_onsite_document_download'),
         'portal_two_ledger' => $globalsBag->getBoolean('portal_two_ledger'),
-        'images_static_relative' => $globalsBag->get('images_static_relative'),
+        'images_static_relative' => $globalsBag->getKernel()->getImagesRelative(),
         'youHave' => xl('You have'),
         'navMenu' => $navMenu,
         'primaryMenuLogoHeight' => $globalsBag->getString('portal_primary_menu_logo_height') ?? '30',

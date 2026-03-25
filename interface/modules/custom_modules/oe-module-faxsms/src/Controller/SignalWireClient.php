@@ -271,7 +271,7 @@ class SignalWireClient extends AppDispatch
             // Store in web root's public area accessible to external IPs
             // Use GLOBALS['fileroot'] which is properly set by globals.php
             $globals = OEGlobalsBag::getInstance();
-            $webRoot = $globals->get('fileroot') ?? dirname(__DIR__, 5);
+            $webRoot = $globals->getKernel()->getProjectDir() ?? dirname(__DIR__, 5);
 
             // Get site_id with fallback to 'default'
             $session = SessionWrapperFactory::getInstance()->getActiveSession();
@@ -694,7 +694,7 @@ class SignalWireClient extends AppDispatch
                 // If assigned to patient, link to patient document
                 if ($patientId > 0 && $documentId > 0) {
                     $globals = OEGlobalsBag::getInstance();
-                    $viewLink = $globals->get('webroot') . "/controller.php?document&retrieve&patient_id=" .
+                    $viewLink = $globals->getKernel()->getWebRoot() . "/controller.php?document&retrieve&patient_id=" .
                                 urlencode((string) $patientId) . "&document_id=" . urlencode((string) $documentId) .
                                 "&as_file=false&original_file=true";
                     $messageCol .= "<a href='" . attr($viewLink) . "' target='_blank' class='btn btn-sm btn-success'>" .

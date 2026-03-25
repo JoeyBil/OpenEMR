@@ -22,8 +22,8 @@ if (!AclMain::aclCheckCore('patientportal', 'portal')) {
     AccessDeniedHelper::deny('Unauthorized access to provider home');
 }
 $globalsBag = OEGlobalsBag::getInstance();
-$web_root = $globalsBag->getString('web_root');
-$assets_static_relative = $globalsBag->getString('assets_static_relative');
+$web_root = $globalsBag->getKernel()->getWebRoot();
+$assets_static_relative = $globalsBag->getKernel()->getAssetsRelative();
 $v_js_includes = $globalsBag->get('v_js_includes');
 ?>
 <!DOCTYPE html>

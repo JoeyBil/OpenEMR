@@ -29,7 +29,7 @@ use OpenEMR\Modules\FaxSMS\BootstrapService;
  * */
 
 /*
-    $classLoader = new \OpenEMR\Core\ModulesClassLoader($GLOBALS['fileroot']);
+    $classLoader = new \OpenEMR\Core\ModulesClassLoader(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir());
     $classLoader->registerNamespaceIfNotExists("OpenEMR\\Modules\\FaxSMS\\", __DIR__ . DIRECTORY_SEPARATOR . 'src');
 */
 

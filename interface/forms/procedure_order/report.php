@@ -13,9 +13,9 @@
 use OpenEMR\Core\OEGlobalsBag;
 
 require_once(__DIR__ . '/../../globals.php');
-require_once(OEGlobalsBag::getInstance()->get("srcdir") . "/api.inc.php");
-require_once(OEGlobalsBag::getInstance()->get("srcdir") . "/options.inc.php");
-require_once(OEGlobalsBag::getInstance()->get("include_root") . "/orders/single_order_results.inc.php");
+require_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/api.inc.php");
+require_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/options.inc.php");
+require_once(OEGlobalsBag::getInstance()->getKernel()->getIncludeRoot() . "/orders/single_order_results.inc.php");
 
 function procedure_order_report($pid, $encounter, $cols, $id): void
 {

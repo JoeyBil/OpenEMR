@@ -2972,7 +2972,12 @@ $ignoreErrors[] = [
     'path' => __DIR__ . '/../../interface/orders/order_manifest.php',
 ];
 $ignoreErrors[] = [
-    'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
+    'message' => '#^Cannot call method getImagesRelative\\(\\) on mixed\\.$#',
+    'count' => 1,
+    'path' => __DIR__ . '/../../interface/patient_file/birthday_alert/birthday_pop.php',
+];
+$ignoreErrors[] = [
+    'message' => '#^Cannot call method getKernel\\(\\) on mixed\\.$#',
     'count' => 1,
     'path' => __DIR__ . '/../../interface/patient_file/birthday_alert/birthday_pop.php',
 ];
@@ -4572,7 +4577,12 @@ $ignoreErrors[] = [
     'path' => __DIR__ . '/../../portal/home.php',
 ];
 $ignoreErrors[] = [
-    'message' => '#^Cannot call method getString\\(\\) on mixed\\.$#',
+    'message' => '#^Cannot call method getKernel\\(\\) on mixed\\.$#',
+    'count' => 1,
+    'path' => __DIR__ . '/../../portal/home.php',
+];
+$ignoreErrors[] = [
+    'message' => '#^Cannot call method getWebRoot\\(\\) on mixed\\.$#',
     'count' => 1,
     'path' => __DIR__ . '/../../portal/home.php',
 ];
@@ -4592,7 +4602,7 @@ $ignoreErrors[] = [
     'path' => __DIR__ . '/../../portal/import_template.php',
 ];
 $ignoreErrors[] = [
-    'message' => '#^Cannot call method getString\\(\\) on mixed\\.$#',
+    'message' => '#^Cannot call method getKernel\\(\\) on mixed\\.$#',
     'count' => 1,
     'path' => __DIR__ . '/../../portal/import_template.php',
 ];
@@ -4603,6 +4613,11 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
     'message' => '#^Cannot call method getTemplateListByProfile\\(\\) on mixed\\.$#',
+    'count' => 1,
+    'path' => __DIR__ . '/../../portal/import_template.php',
+];
+$ignoreErrors[] = [
+    'message' => '#^Cannot call method getWebRoot\\(\\) on mixed\\.$#',
     'count' => 1,
     'path' => __DIR__ . '/../../portal/import_template.php',
 ];

@@ -49,7 +49,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 require_once(__DIR__ . "/../../../../../../../../custom/code_types.inc.php");
 require_once(__DIR__ . "/../../../../../../../forms/vitals/report.php");
-require_once(OEGlobalsBag::getInstance()->get('fileroot') . '/library/amc.php');
+require_once(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/library/amc.php');
 
 class EncounterccdadispatchTable
 {
@@ -3579,8 +3579,8 @@ class EncounterccdadispatchTable
                     foreach ($form_ids as $row) {//Fetching the values of each forms
                         foreach ($row as $value) {
                             ob_start();
-                            if (file_exists(OEGlobalsBag::getInstance()->get('fileroot') . '/interface/forms/' . $formTables_details[2] . '/report.php')) {
-                                include_once(OEGlobalsBag::getInstance()->get('fileroot') . '/interface/forms/' . $formTables_details[2] . '/report.php');
+                            if (file_exists(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/interface/forms/' . $formTables_details[2] . '/report.php')) {
+                                include_once(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/interface/forms/' . $formTables_details[2] . '/report.php');
                                 ($formTables_details[2] . "_report")($pid, $encounter, 2, $value);
                             }
 
@@ -3643,7 +3643,7 @@ class EncounterccdadispatchTable
 
                     $formid_list = $formid_list ?: "''";
                     $lbf = "lbf_data";
-                    $filename = OEGlobalsBag::getInstance()->get('srcdir') . "/" . $formTables_details[2] . "/" . $formTables_details[2] . "_db.php";
+                    $filename = OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . "/" . $formTables_details[2] . "/" . $formTables_details[2] . "_db.php";
                     if (file_exists($filename)) {
                         include_once($filename);
                     }

@@ -110,7 +110,7 @@ class LoadEncounterFormFilterEvent extends Event
     }
 
     /**
-     * @param string $dir  The directory as a string (note the path will be concatenated to $GLOBALS['fileroot']
+     * @param string $dir  The directory as a string (note the path will be concatenated to \OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir()
      * @throws \InvalidArgumentException if the path is invalid or does not exist.  Paths must currently be within the /interface/forms/ directory or the /interface/modules/ directory
      */
     public function setDir(string $dir): void
@@ -128,8 +128,8 @@ class LoadEncounterFormFilterEvent extends Event
     {
         $path = realpath($path);
         // for now we will lock this down to just the forms directory or to the modules directory
-        $inModules = str_starts_with($path, OEGlobalsBag::getInstance()->get('fileroot') . '/interface/modules/');
-        $inForms = str_starts_with($path, OEGlobalsBag::getInstance()->get('fileroot') . '/interface/forms/');
+        $inModules = str_starts_with($path, OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/interface/modules/');
+        $inForms = str_starts_with($path, OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . '/interface/forms/');
         if (!(($inModules || $inForms) && file_exists($path))) {
             throw new \InvalidArgumentException('Invalid path');
         }

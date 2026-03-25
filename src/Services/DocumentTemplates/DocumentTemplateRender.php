@@ -29,8 +29,8 @@ use OpenEMR\Services\VersionService;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
-require_once(OEGlobalsBag::getInstance()->get('srcdir') . '/appointments.inc.php');
-require_once(OEGlobalsBag::getInstance()->get('srcdir') . '/options.inc.php');
+require_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/appointments.inc.php');
+require_once(OEGlobalsBag::getInstance()->getKernel()->getSrcDir() . '/options.inc.php');
 
 class DocumentTemplateRender
 {

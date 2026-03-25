@@ -245,7 +245,7 @@ class TelemetryService
         $parsed = parse_url($url);
         $path = $parsed['path'] ?? '';
         $fragment = isset($parsed['fragment']) ? '#' . $parsed['fragment'] : '';
-        $normalized = !empty(OEGlobalsBag::getInstance()->get('webroot')) ? preg_replace('#^(' . OEGlobalsBag::getInstance()->get('webroot') . ')?#', '', $path) : $path;
+        $normalized = !empty(OEGlobalsBag::getInstance()->getKernel()->getWebRoot()) ? preg_replace('#^(' . OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . ')?#', '', $path) : $path;
         return ($normalized . $fragment);
     }
 

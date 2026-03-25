@@ -33,7 +33,7 @@ class FaxDocumentService
         $globals = OEGlobalsBag::getInstance();
         $session = SessionWrapperFactory::getInstance()->getActiveSession();
         $this->siteId = $siteId ?? $session->get('site_id');
-        $this->sitePath = $globals->get('OE_SITE_DIR') ?? ($globals->get('OE_SITES_BASE') . '/' . $this->siteId);
+        $this->sitePath = $globals->get('OE_SITE_DIR') ?? ($globals->getKernel()->getSitesBase() . '/' . $this->siteId);
         $this->receivedFaxesPath = $this->sitePath . '/documents/received_faxes';
 
         // Ensure received faxes directory exists

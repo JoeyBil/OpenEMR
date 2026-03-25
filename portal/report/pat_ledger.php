@@ -24,7 +24,7 @@ $ignoreAuth_onsite_portal = true;
 global $ignoreAuth_onsite_portal;
 
 $globalsBag = OEGlobalsBag::getInstance();
-$srcdir = $globalsBag->getString('srcdir');
+$srcdir = $globalsBag->getKernel()->getSrcDir();
 require_once('../../interface/globals.php');
 require_once("$srcdir/patient.inc.php");
 require_once("$srcdir/options.inc.php");
@@ -291,7 +291,7 @@ $form_to_date = fixDate($_REQUEST['form_to_date'], date('Y-m-d'));
 <html>
 <head>
     <?php Header::setupHeader(['no_main-theme', 'portal-theme', 'datetime-picker']); ?>
-    <script src="<?php echo $globalsBag->getString('webroot') ?>/library/js/common.js?v=<?php echo $v_js_includes; ?>"></script>
+    <script src="<?php echo $globalsBag->getKernel()->getWebRoot() ?>/library/js/common.js?v=<?php echo $v_js_includes; ?>"></script>
     <script>
         function checkSubmit() {
             document.forms[0].elements['form_refresh'].value = true;
@@ -350,7 +350,7 @@ $form_to_date = fixDate($_REQUEST['form_to_date'], date('Y-m-d'));
             $('.datepicker').datetimepicker({
                 <?php $datetimepicker_timepicker = false; ?>
                 <?php $datetimepicker_formatInput = false; ?>
-                <?php require($globalsBag->getString('srcdir') . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
+                <?php require($globalsBag->getKernel()->getSrcDir() . '/js/xl/jquery-datetimepicker-2-5-4.js.php'); ?>
                 <?php // can add any additional javascript settings to datetimepicker here; need to prepend first setting with a comma ?>
             });
         });

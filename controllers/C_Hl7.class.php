@@ -23,7 +23,7 @@ class C_Hl7 extends Controller
 
     function default_action()
     {
-        return $this->fetch(OEGlobalsBag::getInstance()->get('template_dir') . "hl7/" . $this->template_mod . "_parse.html");
+        return $this->fetch(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "hl7/" . $this->template_mod . "_parse.html");
     }
     function default_action_process()
     {

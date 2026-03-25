@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace OpenEMR\Tests\Isolated\Telemetry;
 
-use OpenEMR\Core\OEGlobalsBag;
+use OpenEMR\Core\Kernel;
 use OpenEMR\Services\VersionServiceInterface;
 use OpenEMR\Telemetry\GeoTelemetryInterface;
 use OpenEMR\Telemetry\TelemetryRepository;
@@ -254,10 +254,9 @@ class TelemetryServiceTest extends TestCase
 
         $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
 
-        // Set up webroot to test the normalization behavior
-        $globalsBag = OEGlobalsBag::getInstance();
-        $originalWebroot = $globalsBag->get('webroot');
-        $globalsBag->set('webroot', '/openemr');
+        // Set up a Kernel with webroot to test URL normalization
+        $originalKernel = $GLOBALS['kernel'] ?? null;
+        $GLOBALS['kernel'] = new Kernel('/var/www/openemr', '/openemr');
 
         $data = [
             'eventType' => 'click',
@@ -282,8 +281,7 @@ class TelemetryServiceTest extends TestCase
 
         $this->assertEquals(["success" => true], $decodedResult);
 
-        // Restore original webroot
-        $globalsBag->set('webroot', $originalWebroot);
+        $GLOBALS['kernel'] = $originalKernel;
     }
 
     public function testReportClickEventHandlesMissingOptionalFields(): void
@@ -672,10 +670,9 @@ class TelemetryServiceTest extends TestCase
 
         $telemetryService = new TelemetryService($mockRepository, $mockVersionService, $mockLogger);
 
-        // Set up empty webroot to test the fallback behavior
-        $globalsBag = OEGlobalsBag::getInstance();
-        $originalWebroot = $globalsBag->get('webroot');
-        $globalsBag->set('webroot', '');
+        // Set up a Kernel with empty webroot to test the fallback behavior
+        $originalKernel = $GLOBALS['kernel'] ?? null;
+        $GLOBALS['kernel'] = new Kernel('/var/www/openemr', '');
 
         $data = [
             'eventType' => 'click',
@@ -700,12 +697,14 @@ class TelemetryServiceTest extends TestCase
 
         $this->assertEquals(["success" => true], $decodedResult);
 
-        // Restore original webroot
-        $globalsBag->set('webroot', $originalWebroot);
+        $GLOBALS['kernel'] = $originalKernel;
     }
 
     public function testReportClickEventNormalizesUrlWithFragmentOnly(): void
     {
+        $originalKernel = $GLOBALS['kernel'] ?? null;
+        $GLOBALS['kernel'] = new Kernel('/var/www/openemr', '/openemr');
+
         $mockRepository = $this->createMock(TelemetryRepository::class);
         $mockVersionService = $this->createMock(VersionServiceInterface::class);
         $mockLogger = $this->createMock(LoggerInterface::class);
@@ -735,6 +734,8 @@ class TelemetryServiceTest extends TestCase
         $decodedResult = json_decode($result, true);
 
         $this->assertEquals(["success" => true], $decodedResult);
+
+        $GLOBALS['kernel'] = $originalKernel;
     }
 
     public function testReportUsageDataLogsCurlError(): void

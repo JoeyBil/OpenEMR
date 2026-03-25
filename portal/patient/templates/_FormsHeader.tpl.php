@@ -30,8 +30,8 @@ $session = SessionWrapperFactory::getInstance()->getActiveSession();
 
 <?php
 $globalsBag = OEGlobalsBag::getInstance();
-$assets_static_relative = $globalsBag->getString('assets_static_relative');
-$web_root = $globalsBag->getString('web_root');
+$assets_static_relative = $globalsBag->getKernel()->getAssetsRelative();
+$web_root = $globalsBag->getKernel()->getWebRoot();
 $v_js_includes = $globalsBag->get('v_js_includes');
 
 if ($session->get('patient_portal_onsite_two', 0)) {

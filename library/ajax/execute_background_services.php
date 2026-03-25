@@ -140,7 +140,7 @@ function execute_background_service_calls(): void
         }
 
         if ($service['require_once']) {
-            require_once(OEGlobalsBag::getInstance()->get('fileroot') . $service['require_once']);
+            require_once(OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . $service['require_once']);
         }
 
         if (!function_exists($service['function'])) {

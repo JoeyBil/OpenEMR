@@ -23,7 +23,7 @@ use OpenEMR\Core\OEGlobalsBag;
 // keep things up to date / consistent across the application
 ?>
 
-<link rel="stylesheet" href="<?php echo OEGlobalsBag::getInstance()->get('assets_static_relative') . '/jquery-ui-themes/themes/ui-lightness/jquery-ui.min.css'; ?>" />
+<link rel="stylesheet" href="<?php echo OEGlobalsBag::getInstance()->getKernel()->getAssetsRelative() . '/jquery-ui-themes/themes/ui-lightness/jquery-ui.min.css'; ?>" />
 <link rel="stylesheet" href="<?php Common::css_src('cdr-multiselect/common.css') ?>" />
 <link rel="stylesheet" href="<?php Common::css_src('cdr-multiselect/ui.multiselect.css') ?>" />
 <link rel="stylesheet" href="<?php Common::css_src('cdr-multiselect/plans_config.css') ?>" />

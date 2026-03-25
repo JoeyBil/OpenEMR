@@ -16,9 +16,9 @@
  * @license   https://github.com/openemr/openemr/blob/master/LICENSE GNU General Public License 3
  */
 
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get('fileroot') . "/library/registry.inc.php");
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get('fileroot') . "/library/amc.php");
-require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->get('fileroot') . "/library/options.inc.php");
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/library/registry.inc.php");
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/library/amc.php");
+require_once(\OpenEMR\Core\OEGlobalsBag::getInstance()->getKernel()->getProjectDir() . "/library/options.inc.php");
 
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Common\Database\QueryUtils;
@@ -56,7 +56,7 @@ class C_Prescription extends Controller
     function __construct(public $template_mod = "general")
     {
         parent::__construct();
-        $this->assign("TOP_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . "prescription" . "&");
+        $this->assign("TOP_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . "prescription" . "&");
         $this->assign("STYLE", OEGlobalsBag::getInstance()->get('style'));
         $this->assign("WEIGHT_LOSS_CLINIC", OEGlobalsBag::getInstance()->get('weight_loss_clinic'));
         $this->assign("SIMPLIFIED_PRESCRIPTIONS", OEGlobalsBag::getInstance()->get('simplified_prescriptions') === '1');
@@ -154,7 +154,7 @@ class C_Prescription extends Controller
         $session = SessionWrapperFactory::getInstance()->getActiveSession();
 
         $urlCodes = $this->getCodeTypesService()->collectCodeTypes("diagnosis", "csv");
-        $url = OEGlobalsBag::getInstance()->get('webroot') . '/interface/patient_file/encounter/select_codes.php?codetype=' . urlencode((string) $urlCodes);
+        $url = OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . '/interface/patient_file/encounter/select_codes.php?codetype=' . urlencode((string) $urlCodes);
         $this->assign('diagnosisCodes', $this->getDiagnosisCodesList($this->prescriptions[0]));
         $this->assign("addCodeUrl", $url);
 
@@ -273,7 +273,7 @@ class C_Prescription extends Controller
         }
 
         //print_r(Prescription::prescriptions_factory($id));
-        $this->display(OEGlobalsBag::getInstance()->get('template_dir') . "prescription/" . $this->template_mod . "_block.html");
+        $this->display(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "prescription/" . $this->template_mod . "_block.html");
     }
 
     /**
@@ -298,14 +298,14 @@ class C_Prescription extends Controller
         }
 
         //print_r(Prescription::prescriptions_factory($id));
-        $this->display(OEGlobalsBag::getInstance()->get('template_dir') . "prescription/" . $this->template_mod . "_fragment.html");
+        $this->display(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "prescription/" . $this->template_mod . "_fragment.html");
     }
 
     function lookup_action()
     {
-        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->get('webroot') . "/controller.php?" . attr($_SERVER['QUERY_STRING']));
+        $this->assign("FORM_ACTION", OEGlobalsBag::getInstance()->getKernel()->getWebRoot() . "/controller.php?" . attr($_SERVER['QUERY_STRING']));
         $this->do_lookup();
-        $this->display(OEGlobalsBag::getInstance()->get('template_dir') . "prescription/" . $this->template_mod . "_lookup.html");
+        $this->display(OEGlobalsBag::getInstance()->getKernel()->getTemplateDir() . "prescription/" . $this->template_mod . "_lookup.html");
     }
 
     function edit_action_process()
