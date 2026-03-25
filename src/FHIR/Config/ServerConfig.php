@@ -40,9 +40,10 @@ class ServerConfig
         $session = SessionWrapperFactory::getInstance()->getActiveSession();
         // we may let these be injected at another point in time but for now we set this up as globals
         $this->siteId = $session->get('site_id') ?? '';
-        $this->oauthAddress = OEGlobalsBag::getInstance()->get('site_addr_oath') ?? $_SERVER['HTTP_HOST'];
-        $this->webServerRoot = OEGlobalsBag::getInstance()->getKernel()->getProjectDir() ?? '';
-        $this->webRoot = OEGlobalsBag::getInstance()->getKernel()->getWebRoot() ?? '';
+        $globalsBag = OEGlobalsBag::getInstance();
+        $this->oauthAddress = $globalsBag->get('site_addr_oath') ?? $_SERVER['HTTP_HOST'];
+        $this->webServerRoot = $globalsBag->hasKernel() ? $globalsBag->getKernel()->getProjectDir() : $globalsBag->getString('fileroot');
+        $this->webRoot = $globalsBag->hasKernel() ? $globalsBag->getKernel()->getWebRoot() : $globalsBag->getString('webroot');
     }
 
     /**

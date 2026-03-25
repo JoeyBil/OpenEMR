@@ -15722,6 +15722,11 @@ $ignoreErrors[] = [
     'path' => __DIR__ . '/../../src/Common/Command/AclModify.php',
 ];
 $ignoreErrors[] = [
+    'message' => '#^Binary operation "\\." between mixed and \'/\'\\|\'\\\\\\\\\' results in an error\\.$#',
+    'count' => 1,
+    'path' => __DIR__ . '/../../src/Common/Command/CreateClientCredentialsAssertionSymfonyCommand.php',
+];
+$ignoreErrors[] = [
     'message' => '#^Binary operation "\\." between \'  \\- \' and mixed results in an error\\.$#',
     'count' => 1,
     'path' => __DIR__ . '/../../src/Common/Command/CreateReleaseChangelogCommand.php',
