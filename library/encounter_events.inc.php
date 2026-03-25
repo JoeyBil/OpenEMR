@@ -295,7 +295,7 @@ function update_event($eid): void
     // this event is forced to NOT REPEAT
         $args['form_repeat'] = "0";
         $args['recurrspec'] = $noRecurrspec;
-        $args['form_enddate'] = "0000-00-00";
+        $args['form_enddate'] = null;
         $args['starttime'] = $starttime;
         $args['endtime'] = $endtime;
         $args['locationspec'] = $locationspec;
@@ -371,7 +371,7 @@ function InsertEvent($args, $from = 'general')
             ") VALUES (?,?,?,?,?,?,NOW(),?,?,?,?,?,?,?,?,?,?,?,?,?,1,1,?,?,?)",
             [$args['form_category'],($args['new_multiple_value'] ?? ''),$args['form_provider'],$form_pid,$form_gid,
             $args['form_title'],$args['form_comments'],$session->get('authUserID'),$args['event_date'],
-            fixDate($args['form_enddate']),$args['duration'],$pc_recurrtype,serialize($args['recurrspec']),
+            ($args['form_enddate'] !== null ? fixDate($args['form_enddate']) : null),$args['duration'],$pc_recurrtype,serialize($args['recurrspec']),
             $args['starttime'],$args['endtime'],$args['form_allday'],$args['form_apptstatus'],$args['form_prefcat'],
             $args['locationspec'],(int)$args['facility'],(int)$args['billing_facility'],$form_room]
         );
