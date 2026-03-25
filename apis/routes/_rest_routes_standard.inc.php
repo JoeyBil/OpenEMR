@@ -20,6 +20,7 @@
 
 use OpenEMR\Common\Http\HttpRestRequest;
 use OpenEMR\Common\Uuid\UuidRegistry;
+use OpenEMR\RestControllers\Admin\UserManagementRestController;
 use OpenEMR\RestControllers\AllergyIntoleranceRestController;
 use OpenEMR\RestControllers\AppointmentRestController;
 use OpenEMR\RestControllers\ConditionRestController;
@@ -671,5 +672,23 @@ return [
     "DELETE /api/prescription/:uuid" => function ($uuid, HttpRestRequest $request) {
         RestConfig::request_authorization_check($request, "patients", "med");
         return (new PrescriptionRestController())->delete($uuid, $request);
-    }
+    },
+
+    // Admin User Management endpoints
+    "GET /api/admin/users" => static function (HttpRestRequest $request) {
+        RestConfig::request_authorization_check($request, "admin", "users");
+        /** @var array<string, mixed> $search */
+        $search = $request->query->all();
+        return (new UserManagementRestController())->getAll($request, $search);
+    },
+    "GET /api/admin/users/:uuid" => static function ($uuid, HttpRestRequest $request) {
+        RestConfig::request_authorization_check($request, "admin", "users");
+        return (new UserManagementRestController())->getOne(is_string($uuid) ? $uuid : '', $request);
+    },
+    "POST /api/admin/users" => static function (HttpRestRequest $request) {
+        RestConfig::request_authorization_check($request, "admin", "super");
+        /** @var array<string, mixed> $data */
+        $data = (array) (json_decode((string) file_get_contents("php://input")));
+        return (new UserManagementRestController())->post($data, $request);
+    },
 ];
