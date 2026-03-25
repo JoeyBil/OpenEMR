@@ -43,7 +43,7 @@ class ServerConfig
         $globalsBag = OEGlobalsBag::getInstance();
         $this->oauthAddress = $globalsBag->get('site_addr_oath') ?? $_SERVER['HTTP_HOST'];
         $this->webServerRoot = $globalsBag->hasKernel() ? $globalsBag->getKernel()->getProjectDir() : $globalsBag->getString('fileroot');
-        $this->webRoot = $globalsBag->hasKernel() ? $globalsBag->getKernel()->getWebRoot() : $globalsBag->getString('webroot');
+        $this->webRoot = $globalsBag->hasKernel() ? $globalsBag->getKernel()->getWebRoot() : $globalsBag->getString('web_root');
     }
 
     /**
